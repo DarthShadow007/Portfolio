@@ -72,6 +72,7 @@
   const sections = ids.map(id => document.getElementById(id));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = () => {
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) return sections.length - 1;
     const y = scrollY + innerHeight * 0.4;
     let i = sections.length - 1;
     while (i > 0 && sections[i].offsetTop > y) i--;
@@ -83,7 +84,7 @@
   const resize = () => {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
-    if (innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.18, 0, innerWidth, innerHeight);
+    if (innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.26, 0, innerWidth, innerHeight);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   };
@@ -93,10 +94,10 @@
   const draw = time => {
     const goal = progress();
     f = still ? Math.round(goal) : f + (goal - f) * 0.06;
-    const a = f * Math.PI / 3, far = (innerWidth > 900 ? 23 : 32) + Math.max(0, 1 - f) * 5;
+    const a = f * Math.PI / 3, far = (innerWidth > 900 ? 27 : 32) + Math.max(0, 1 - f) * 5;
     camera.position.set(Math.sin(a) * far, 10, Math.cos(a) * far);
     camera.lookAt(Math.sin(a) * 4, 0.5, Math.cos(a) * 4);
-    canvas.style.opacity = f < 0.5 && innerWidth > 900 ? 1 : 0.45;
+    canvas.style.opacity = innerWidth > 900 ? [1, 0.4, 0.9, 0.4, 0.95, 0.95][Math.round(f)] : 0.45;
     if (!still) {
       gear.rotation.z = time / 900;
       beacon.scale.setScalar(1 + Math.sin(time / 400) * 0.2);
