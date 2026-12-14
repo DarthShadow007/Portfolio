@@ -171,7 +171,7 @@
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
       <div class="grid md:grid-cols-2 gap-6">
         <div><label for="name" class="block text-sm font-medium mb-1">Name</label><input id="name" name="name" required type="text" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="Your Name" /></div>
-        <div><label for="email" class="block text-sm font-medium mb-1">Email</label><input id="email" name="email" required type="email" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="you@example.com" /></div>
+        <div><label for="email" class="block text-sm font-medium mb-1">Email</label><input id="email" name="email" required type="email" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a full email address, like name@gmail.com" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="you@example.com" /></div>
       </div>
       <div><label for="message" class="block text-sm font-medium mb-1">Message</label><textarea id="message" name="message" required rows="5" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="Let’s build something awesome..."></textarea></div>
       <button type="submit" class="px-6 py-3 bg-indigo-600 text-white rounded-md shadow hover:bg-indigo-700 transition">Send Message</button>
