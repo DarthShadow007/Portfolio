@@ -6,8 +6,7 @@
   <title>Mohd Bashar — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
   <style>
     body {
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
@@ -37,13 +36,19 @@
         <a href="#skills" class="hover:text-indigo-600 transition">Skills</a>
         <a href="#projects" class="hover:text-indigo-600 transition">Projects</a>
         <a href="Game.html" class="text-indigo-600 font-bold hover:text-indigo-800 transition flex items-center gap-1">Games Arcade</a>
-        <a href="#testimonials" class="hover:text-indigo-600 transition">Testimonials</a>
         <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
       </nav>
-      <a href="#contact" class="md:hidden">
-        <i data-lucide="menu" class="w-6 h-6 stroke-[1.5]"></i>
-      </a>
+      <button id="nav-toggle" type="button" class="md:hidden p-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
     </div>
+    <nav id="mobile-nav" class="hidden md:hidden border-t border-gray-200 px-6 py-2">
+      <a href="#about" class="block py-2">About</a>
+      <a href="#skills" class="block py-2">Skills</a>
+      <a href="#projects" class="block py-2">Projects</a>
+      <a href="Game.html" class="block py-2">Games Arcade</a>
+      <a href="#contact" class="block py-2">Contact</a>
+    </nav>
   </header>
 
   <section class="max-w-7xl md:px-10 flex flex-col md:flex-row gap-12 animate-fade mr-auto ml-auto pt-20 pr-6 pb-24 pl-6 items-center">
@@ -72,7 +77,7 @@
 
         <div class="relative inline-block text-left">
           <button id="resume-menu-button" type="button" class="inline-flex justify-center w-full px-5 py-3 border border-gray-300 rounded-md shadow-sm bg-white text-gray-700 hover:bg-gray-50 focus:outline-none transition">
-            Socials & Résumé
+            Socials
             <i data-lucide="chevron-down" class="-mr-1 ml-2 h-5 w-5"></i>
           </button>
 
@@ -86,9 +91,6 @@
               </a>
               <a href="https://www.instagram.com/kha_mohdbashar_mbk/?next=%2F" target="_blank" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2">
                 <i data-lucide="instagram" class="w-4 h-4"></i> Instagram Profile
-              </a>
-              <a href="DemoResume.png" target="_blank" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2 border-t border-gray-100">
-                <i data-lucide="file-down" class="w-4 h-4"></i> Download File
               </a>
             </div>
           </div>
@@ -140,7 +142,7 @@
 
   <section id="projects" class="max-w-7xl md:px-10 animate-fade mr-auto ml-auto pt-24 pr-6 pb-24 pl-6">
     <h2 class="text-3xl font-semibold tracking-tight text-center mb-12">Project Highlights</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div class="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
       <article class="relative rounded-lg overflow-hidden border border-gray-200 shadow hover:shadow-lg transition group">
         <img src="GameProject.png" alt="Project Screenshot" class="w-full h-48 object-cover" />
         <div class="p-6">
@@ -155,51 +157,66 @@
           <p class="text-sm text-gray-600 mt-2">Basic AR application using Unity to visualize human anatomy.</p>
         </div>
       </article>
-      <article class="relative rounded-lg overflow-hidden border border-gray-200 shadow hover:shadow-lg transition group">
-        <img src="DemoResume.png" alt="Project Screenshot" class="w-full h-48 object-cover" />
-        <div class="p-6">
-          <h3 class="font-medium group-hover:underline">Demo Resume</h3>
-          <p class="text-sm text-gray-600 mt-2">First demo resume website hosted on Github.</p>
-        </div>
-      </article>
     </div>
   </section>
 
   <div class="divider"></div>
 
-  <section id="testimonials" class="max-w-5xl mx-auto px-6 md:px-10 py-24 animate-fade">
-    <h2 class="text-3xl font-semibold tracking-tight text-center mb-12">Testimonials</h2>
-    <div class="space-y-12">
-      <blockquote class="relative bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
-        <p class="italic">“Mohd consistently delivers high-quality code and innovative solutions.”</p>
-        <footer class="mt-4 flex items-center gap-4">
-          <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?fit=crop&amp;w=80&amp;q=80" alt="" class="w-10 h-10 rounded-full object-cover" />
-          <div><strong class="block font-medium">Jane Armstrong</strong><span class="text-xs text-gray-500">Senior Talent Partner</span></div>
-        </footer>
-      </blockquote>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="contact" class="max-w-3xl mx-auto px-6 md:px-10 py-24 animate-fade">
+<section id="contact" class="max-w-3xl mx-auto px-6 md:px-10 py-24 animate-fade">
     <h2 class="text-3xl font-semibold tracking-tight text-center mb-12">Get in Touch</h2>
-    <form class="space-y-6">
+    <form id="contact-form" class="space-y-6">
+      <!-- Paste your Web3Forms access key in value="" below -->
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+      <input type="hidden" name="subject" value="New message from your portfolio" />
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
       <div class="grid md:grid-cols-2 gap-6">
-        <div><label for="name" class="block text-sm font-medium mb-1">Name</label><input id="name" type="text" class="w-full rounded-md border-gray-300" placeholder="Your Name" /></div>
-        <div><label for="email" class="block text-sm font-medium mb-1">Email</label><input id="email" type="email" class="w-full rounded-md border-gray-300" placeholder="you@example.com" /></div>
+        <div><label for="name" class="block text-sm font-medium mb-1">Name</label><input id="name" name="name" required type="text" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="Your Name" /></div>
+        <div><label for="email" class="block text-sm font-medium mb-1">Email</label><input id="email" name="email" required type="email" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="you@example.com" /></div>
       </div>
-      <div><label for="message" class="block text-sm font-medium mb-1">Message</label><textarea id="message" rows="5" class="w-full rounded-md border-gray-300" placeholder="Let’s build something awesome..."></textarea></div>
+      <div><label for="message" class="block text-sm font-medium mb-1">Message</label><textarea id="message" name="message" required rows="5" class="w-full rounded-md border border-gray-300 bg-white px-3 py-2" placeholder="Let’s build something awesome..."></textarea></div>
       <button type="submit" class="px-6 py-3 bg-indigo-600 text-white rounded-md shadow hover:bg-indigo-700 transition">Send Message</button>
+      <p id="form-status" role="status" class="text-sm"></p>
     </form>
   </section>
 
   <footer class="py-12 text-center text-sm text-gray-500">
-    © <span id="year">2025</span> Kha_mohdbashar_mbk. All rights reserved.
+    © <span id="year">2025</span> Mohd Bashar. All rights reserved.
   </footer>
 
   <script>
     lucide.createIcons();
+
+    const navToggle = document.getElementById("nav-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+    const setNav = (open) => {
+      mobileNav.classList.toggle("hidden", !open);
+      navToggle.setAttribute("aria-expanded", open);
+    };
+    navToggle.addEventListener("click", () => setNav(mobileNav.classList.contains("hidden")));
+    mobileNav.addEventListener("click", () => setNav(false));
+
+    const form = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.access_key.value === "YOUR_ACCESS_KEY_HERE") {
+        formStatus.textContent = "The contact form is not set up yet. Please reach me on LinkedIn.";
+        return;
+      }
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      formStatus.textContent = "Sending...";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: new FormData(form) });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+        form.reset();
+        formStatus.textContent = "Message sent. Thank you!";
+      } catch (err) {
+        formStatus.textContent = "Message not sent. Please try again or reach me on LinkedIn.";
+      }
+      button.disabled = false;
+    });
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // === MOBILE FIXED DROPDOWN LOGIC ===
