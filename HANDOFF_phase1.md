@@ -92,3 +92,19 @@ Status: CODE WRITTEN, awaiting Bashar's browser test. Not pushed; live site stil
 - First test: island not visible (page background covered the canvas) and large empty gaps. Both fixed in code; awaiting retest.
 - Keep all future handoff notes in this file (HANDOFF.md).
 - Hero photo is now small above the headline so the island has room. Rendered in a test browser: island visible, no script errors.
+- Skills redesigned as grouped panels with chips (index.html, content.js). Awaiting check.
+
+## Phase 3B: island as a map (awaiting Bashar's check)
+- Intro screen, then one scroll to the full island. Hover or tap a building for its description; click or Enter opens its page.
+- Workshop, Office, Archive, Arcade and Signal tower are now separate views (URL hash), not reachable by scrolling. Back link and browser Back work; top menu still jumps straight there.
+- Tested in a headless browser: hover label, opening the Signal tower page. Touch not yet tested on a real phone.
+
+## Planned next, one at a time
+1. Better island quality: shadows, animated water, detailed buildings.
+2. Press and drag effects in empty space (light trails, drawing).
+
+## Phase 3C: explorer, scenery and effects (awaiting Bashar's check)
+- explorer.js: original walkable character (arrows/WASD or click ground, Enter at a building), soft shadows, moving water, clouds, paths, lamps, building details.
+- effects.js: glowing trail on drag, sparks on press; text no longer gets selected on the intro and map.
+- Tested in a headless browser: walking to the Archive shows its popup and Enter opens it. Not tested: touch on a real phone, drag effects, frame rate.
+- Possible next step: replace the code-built shapes with free CC0 3D models (.glb) for higher quality.

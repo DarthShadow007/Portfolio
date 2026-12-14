@@ -39,6 +39,25 @@ section{padding-top:56px;padding-bottom:56px}
 @media(min-width:901px){#office .grid{grid-template-columns:minmax(0,520px)}#arcade,#tower{min-height:70vh}#arcade>p,#form{max-width:520px}}
 h1,h2,section>p,section>div>p{text-shadow:0 2px 12px var(--deep)}
 .hero div{max-width:560px}
+ #skills .card{background:rgba(25,38,79,.94);border:1px solid #33467f;border-top:4px solid var(--lamp)}
+#skills .card:nth-child(even){border-top-color:var(--teal)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips li{padding:6px 14px;border-radius:20px;background:var(--deep);border:1px solid #46599b;font-size:.95rem;transition:transform .2s,border-color .2s}
+.chips li:hover{transform:translateY(-3px);border-color:var(--lamp)}
+#workshop,#office,#archive,#arcade,#tower{display:none}
+section.open{display:block!important;min-height:80vh}
+.in-page .hero,.in-page #map{display:none}
+html{scroll-snap-type:y proximity}
+.hero,#map{scroll-snap-align:start}
+#map{max-width:none;height:calc(100vh - 56px);min-height:420px;text-align:center;padding-top:20px}
+.has-island .fallback{display:none}
+.spot{position:fixed;transform:translate(-50%,-100%);z-index:3;background:rgba(10,17,40,.88);border:1px solid var(--lamp);border-radius:14px;padding:5px 12px;text-decoration:none;color:var(--ink);text-align:center;font-size:.9rem;width:max-content;max-width:210px}
+.spot span{display:none;color:var(--mute)}
+.spot em{color:var(--lamp);font-style:normal;font-weight:600}
+.spot.on,.spot:focus-visible{z-index:4}
+.spot.on span,.spot:focus-visible span{display:block}
+.back{display:inline-block;margin-bottom:18px}
+.hero,#map{user-select:none;-webkit-user-select:none;touch-action:pan-y}
 footer{text-align:center;color:var(--mute);padding:30px}
 @media(max-width:720px){#menu{display:block}nav{display:none;width:100%}nav.open{display:block}nav a{display:block;margin:10px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -46,7 +65,7 @@ footer{text-align:center;color:var(--mute);padding:30px}
 </head>
 <body>
 <header>
-  <strong>Mohd Bashar</strong>
+  <a href="#home" style="color:inherit;text-decoration:none"><strong>Mohd Bashar</strong></a>
   <button id="menu" aria-expanded="false">Menu</button>
   <nav><a href="#workshop">Projects</a><a href="#office">Experience</a><a href="#archive">Certificates</a><a href="#arcade">Arcade</a><a href="#tower">Contact</a></nav>
 </header>
@@ -61,9 +80,13 @@ footer{text-align:center;color:var(--mute);padding:30px}
   </div>
   <img src="PhotoGit.png" alt="Mohd Bashar">
 </section>
+<section id="map" aria-label="Island map">
+  <p class="hint">Hover or tap a building, then enter it.</p>
+  <p class="fallback"><a href="#workshop">Projects</a> · <a href="#office">Experience</a> · <a href="#archive">Certificates</a> · <a href="#arcade">Arcade</a> · <a href="#tower">Contact</a></p>
+</section>
 <section id="workshop"><h2>Workshop</h2><div class="grid" id="projects"></div><p id="earlier" style="margin-top:24px"></p></section>
 <section id="office"><h2>Office</h2><div class="grid" id="experience"></div></section>
-<section id="archive"><h2>Archive</h2><div class="grid" id="certificates"></div><h3 style="margin:36px 0 8px">Skills</h3><p id="skills"></p></section>
+<section id="archive"><h2>Archive</h2><div class="grid" id="certificates"></div><h3 style="margin:36px 0 8px">Skills</h3><div class="grid" id="skills"></div></section>
 <section id="arcade"><h2>Arcade</h2><p>Take a break and play.</p>
   <a class="btn solid" href="Game.html">Play mini games</a>
 </section>
@@ -82,9 +105,23 @@ footer{text-align:center;color:var(--mute);padding:30px}
 </main>
 <footer>© 2026 Mohd Bashar</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="explorer.js"></script>
 <script src="island.js"></script>
+<script src="effects.js"></script>
 <script src="content.js"></script>
 <script>
+const PAGES = ["workshop", "office", "archive", "arcade", "tower"];
+PAGES.forEach(id => document.getElementById(id).insertAdjacentHTML("afterbegin", '<a class="back" href="#map">← Back to the island</a>'));
+function route() {
+  const id = location.hash.slice(1), inPage = PAGES.includes(id);
+  document.body.classList.toggle("in-page", inPage);
+  PAGES.forEach(p => document.getElementById(p).classList.toggle("open", p === id));
+  document.body.style.cursor = "";
+  if (inPage) scrollTo({ top: 0, behavior: "instant" });
+  else if (id) document.getElementById(id)?.scrollIntoView();
+}
+addEventListener("hashchange", route);
+addEventListener("DOMContentLoaded", route);
 const $ = s => document.querySelector(s);
 const card = (title, ...body) => `<article class="card"><h3>${title}</h3>${body.join("")}</article>`;
 const p = t => `<p>${t}</p>`;
@@ -93,7 +130,7 @@ $("#projects").innerHTML = SITE.projects.map(([t, d, s, u]) => card(t, p(d), p(s
 $("#experience").innerHTML = SITE.experience.map(([t, w, d]) => card(t, p(w), p(d))).join("");
 $("#certificates").innerHTML = SITE.certificates.map(([t, d, u, img]) => card(t, link(img, `<img src="${img}" alt="${t} certificate" loading="lazy">`), p(d), u ? link(u, "Verify online") : "")).join("");
 $("#earlier").textContent = SITE.earlier;
-$("#skills").textContent = SITE.skills;
+$("#skills").innerHTML = Object.entries(SITE.skills).map(([group, list]) => card(group, `<ul class="chips">${list.map(s => `<li>${s}</li>`).join("")}</ul>`)).join("");
 
 const nav = $("nav"), menu = $("#menu");
 menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));

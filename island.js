@@ -11,7 +11,7 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x101a3a, 25, 60);
+  scene.fog = new THREE.Fog(0x101a3a, 40, 110);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
   scene.add(new THREE.HemisphereLight(0x8ea2ff, 0x1a1030, 0.9));
   const sun = new THREE.DirectionalLight(0xffc28a, 0.8);
@@ -69,50 +69,102 @@
     (Math.random() - 0.5) * 120 * (i % 3 === 1 ? 0.4 : 1) + (i % 3 === 1 ? 25 : 0)), 3));
   scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xffffff, size: 0.2, fog: false })));
 
-  const sections = ids.map(id => document.getElementById(id));
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const progress = () => {
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) return sections.length - 1;
-    const y = scrollY + innerHeight * 0.4;
-    let i = sections.length - 1;
-    while (i > 0 && sections[i].offsetTop > y) i--;
-    if (i === sections.length - 1) return i;
-    const t = (y - sections[i].offsetTop) / (sections[i + 1].offsetTop - sections[i].offsetTop);
-    return i + Math.min(1, Math.max(0, (t - 0.6) / 0.4));
+  const info = {
+    home: ["Home", "Who I am, my résumé and links."],
+    workshop: ["Workshop", "The projects I have built."],
+    office: ["Office", "My internship and volunteering."],
+    archive: ["Archive", "Certificates and skills."],
+    arcade: ["Arcade", "Mini games. Take a break."],
+    tower: ["Signal tower", "Send me a message."]
   };
-  let f = progress();
+  document.body.classList.add("has-island");
+  const map = document.getElementById("map");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const labels = ids.map(id => {
+    const a = document.createElement("a");
+    a.className = "spot";
+    a.href = "#" + id;
+    a.innerHTML = `<b>${info[id][0]}</b><span>${info[id][1]}<br><em>Enter</em></span>`;
+    // On touch, the first tap shows the description and the second one enters.
+    let touch = false;
+    a.addEventListener("pointerdown", e => touch = e.pointerType === "touch");
+    a.addEventListener("click", e => {
+      if (touch && !a.classList.contains("on")) { e.preventDefault(); select(id); }
+    });
+    a.addEventListener("pointerenter", e => e.pointerType !== "touch" && select(id));
+    a.addEventListener("pointerleave", e => e.pointerType !== "touch" && select(null));
+    document.body.append(a);
+    return a;
+  });
+  let active = null;
+  const select = id => {
+    active = id;
+    labels.forEach((a, i) => a.classList.toggle("on", ids[i] === id));
+  };
+
+  const ray = new THREE.Raycaster();
+  const pick = e => {
+    if (document.body.classList.contains("in-page") || e.target !== map) return null;
+    ray.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, camera);
+    const hit = ray.intersectObjects(spots, true)[0];
+    return hit ? hit.object.parent.userData.id : null;
+  };
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "touch" || e.target.closest(".spot")) return;
+    select(pick(e));
+    document.body.style.cursor = active ? "pointer" : "";
+  });
+  addEventListener("click", e => {
+    if (e.target.closest(".spot")) return;
+    const id = pick(e);
+    if (e.pointerType === "touch" && id !== active) return select(id);
+    if (id) location.hash = id; else select(null);
+  });
+
   const resize = () => {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
-    if (innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.26, 0, innerWidth, innerHeight);
-    else camera.clearViewOffset();
-    camera.updateProjectionMatrix();
   };
   addEventListener("resize", resize);
   resize();
 
+  const extras = window.buildExtras?.({ THREE, scene, renderer, camera, spots, ids, map, add, box, cone, cyl, select, pick });
+  let t = 0, angle = 0, dist = 27;
+  const v = new THREE.Vector3();
   const draw = time => {
-    const goal = progress();
-    f = still ? Math.round(goal) : f + (goal - f) * 0.06;
-    const a = f * Math.PI / 3, far = (innerWidth > 900 ? 27 : 32) + Math.max(0, 1 - f) * 5;
-    camera.position.set(Math.sin(a) * far, 10, Math.cos(a) * far);
-    camera.lookAt(Math.sin(a) * 4, 0.5, Math.cos(a) * 4);
-    canvas.style.opacity = innerWidth > 900 ? [1, 0.4, 0.9, 0.4, 0.95, 0.95][Math.round(f)] : 0.45;
+    const page = ids.indexOf(location.hash.slice(1));
+    const inPage = page > 0;
+    const wide = innerWidth > 900;
+    const goalT = inPage ? 1 : Math.min(1, scrollY / (map.offsetTop - 80));
+    const ease = still ? 1 : 0.07;
+    t += (goalT - t) * ease;
+    const goalA = inPage ? page * Math.PI / 3 : 0;
+    angle += Math.atan2(Math.sin(goalA - angle), Math.cos(goalA - angle)) * ease;
+    const fit = Math.max(1, 1.25 / camera.aspect);
+    dist += ((inPage ? 20 : 27 + t * 3) * fit - dist) * ease;
+    camera.position.set(Math.sin(angle) * dist, dist * (0.37 + 0.18 * t), Math.cos(angle) * dist);
+    camera.lookAt(0, 0.5, 0);
+    if (wide && t < 0.99) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.26 * (1 - t), 0, innerWidth, innerHeight);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    canvas.style.opacity = inPage ? 0.3 : wide ? 1 : 0.45 + t * 0.55;
     if (!still) {
       gear.rotation.z = time / 900;
       beacon.scale.setScalar(1 + Math.sin(time / 400) * 0.2);
     }
+    const show = !inPage && goalT > 0.85 && t > 0.85;
+    spots.forEach((s, i) => {
+      s.scale.setScalar(s.scale.x + ((ids[i] === active ? 1.2 : 1) - s.scale.x) * 0.15);
+      v.set(s.position.x, i === 5 ? 6 : 4.2, s.position.z).project(camera);
+      const a = labels[i];
+      a.style.display = show ? "" : "none";
+      a.style.left = Math.min(innerWidth - 80, Math.max(80, (v.x + 1) / 2 * innerWidth)) + "px";
+      a.style.top = (1 - v.y) / 2 * innerHeight + "px";
+    });
+    extras?.(time, show);
     renderer.render(scene, camera);
     requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);
-
-  // Click a building to travel to it.
-  const ray = new THREE.Raycaster();
-  addEventListener("click", e => {
-    if (e.target.closest("a,button,input,textarea,.card,header,p,h1,h2,h3")) return;
-    ray.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, camera);
-    const hit = ray.intersectObjects(spots, true)[0];
-    if (hit) document.getElementById(hit.object.parent.userData.id).scrollIntoView();
-  });
 })();

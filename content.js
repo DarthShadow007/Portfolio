@@ -28,5 +28,11 @@ const SITE = {
     ["Frontend React Engineer (basic)", "Cognizant, Nov 2026", "", "certs/react.jpg"],
     ["Introduction to Agile", "Cognizant, Nov 2026", "", "certs/agile.jpg"]
   ],
-  skills: "C++, Java, C#, Python, JavaScript, TypeScript, React, Node.js, PostgreSQL, AWS, Docker, Git, PyTorch, scikit-learn, LLMs and RAG, Unity, UX/UI design, data structures and algorithms. Also exploring ethical hacking."
+  skills: {
+    "Languages": ["C++", "Java", "C#", "Python", "JavaScript", "TypeScript"],
+    "Web and cloud": ["React", "Node.js", "PostgreSQL", "AWS", "Docker", "Git"],
+    "AI and ML": ["PyTorch", "scikit-learn", "LLMs", "RAG"],
+    "Games and design": ["Unity", "UX/UI design"],
+    "Foundations and more": ["Data structures and algorithms", "Ethical hacking (exploring)"]
+  }
 };
