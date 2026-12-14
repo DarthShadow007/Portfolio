@@ -108,3 +108,4 @@ Status: CODE WRITTEN, awaiting Bashar's browser test. Not pushed; live site stil
 - effects.js: glowing trail on drag, sparks on press; text no longer gets selected on the intro and map.
 - Tested in a headless browser: walking to the Archive shows its popup and Enter opens it. Not tested: touch on a real phone, drag effects, frame rate.
 - Possible next step: replace the code-built shapes with free CC0 3D models (.glb) for higher quality.
+- Walking instructions redesigned as a solid panel with key buttons (awaiting check).

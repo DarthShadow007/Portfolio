@@ -85,7 +85,9 @@ window.buildExtras = ({ THREE, scene, renderer, camera, spots, ids, map, add, bo
     const p = new THREE.Vector3();
     if (ray.ray.intersectPlane(ground, p) && p.length() < 12) goal = p;
   });
-  map.querySelector(".hint").textContent = "Walk with arrow keys or WASD, or click the ground. Press Enter at a building.";
+  map.querySelector(".hint").innerHTML = matchMedia("(pointer: coarse)").matches
+    ? "<strong>Explore the island</strong><span>Tap the ground to walk</span><span>Tap a building, then Enter</span>"
+    : "<strong>Explore the island</strong><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span><span>Click the ground to move</span><span><kbd>Enter</kbd> to go inside</span>";
 
   return (time, show) => {
     const dt = Math.min(0.05, (time - last) / 1000);
