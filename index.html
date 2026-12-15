@@ -134,7 +134,7 @@ const link = (url, text) => `<a href="${url}" target="_blank">${text}</a>`;
 $("#projects").innerHTML = SITE.projects.map(([t, d, s, u, demo, img]) => card(t,
   img ? `<img src="${img}" alt="Screenshot of ${t}" loading="lazy">` : "", p(d), p(s),
   demo ? link(demo, "Live demo") + " &nbsp; " : "", link(u, "View code"), demo ? "" : p("Runs locally: see the README for setup."))).join("");
-$("#experience").innerHTML = SITE.experience.map(([t, w, d]) => card(t, p(w), p(d))).join("");
+$("#experience").innerHTML = SITE.experience.map(([t, w, d, img]) => card(t, p(w), p(d), img ? `<img src="${img}" alt="${t} ID card" loading="lazy">` : "")).join("");
 $("#certificates").innerHTML = SITE.certificates.map(([t, d, u, img]) => card(t, link(img, `<img src="${img}" alt="${t} certificate" loading="lazy">`), p(d), u ? link(u, "Verify online") : "")).join("");
 $("#earlier").textContent = SITE.earlier;
 $("#skills").innerHTML = Object.entries(SITE.skills).map(([group, list]) => card(group, `<ul class="chips">${list.map(s => `<li>${s}</li>`).join("")}</ul>`)).join("");

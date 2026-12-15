@@ -126,3 +126,4 @@ Later, in any order:
 - Screenshots were cropped to avoid personal data. Do not use the Letify profile screenshot (shows phone number and date of birth).
 - Waiting: Make A Difference volunteer ID or certificate (personal details to be masked), output screenshots for Bond Engine, AIML and Cognizant projects.
 - Clean test data in Letify (nonsense listing names, borrowed anime artwork) before recruiters visit.
+- Added Bond Engine screenshot and masked volunteer ID (shots/). Awaiting check.
