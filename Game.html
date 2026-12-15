@@ -1,212 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Arcade Zone — Mohd Bashar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    body { font-family: Inter, sans-serif; }
-    .animate-fade { animation: fade 0.7s ease-out both; }
-    @keyframes fade { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade | Mohd Bashar</title>
+<meta name="description" content="Play Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Pong and more against the computer or a friend.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕹️%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#101a3a;--deep:#0a1128;--panel:#19264f;--lamp:#ffc857;--teal:#5fd4c4;--ink:#eef1ff;--mute:#aab4d8;--p1:#ffc857;--p2:#5fd4c4}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% -20%,#25397a,var(--deep) 60%) fixed;min-height:100vh}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:var(--deep)}
+header a{color:var(--ink);text-decoration:none}
+main{max-width:900px;margin:auto;padding:40px 20px 70px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);color:var(--lamp)}
+.sub{color:var(--mute);margin:8px 0 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tile{background:var(--panel);border:2px solid transparent;border-radius:20px;padding:22px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-5px);border-color:var(--lamp)}
+.tile span{font-size:2.4rem;display:block}
+.tile h3{margin:8px 0 4px}.tile p{color:var(--mute);font-size:.95rem}
+.tag{display:inline-block;margin-top:8px;font-size:.78rem;padding:2px 10px;border-radius:12px;background:var(--deep);color:var(--teal)}
+.panel{display:none;background:var(--panel);border-radius:24px;padding:24px;text-align:center}
+.panel.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.chip,.btn{border:2px solid var(--lamp);color:var(--lamp);background:none;border-radius:24px;padding:8px 18px;font:600 .95rem Figtree,sans-serif;cursor:pointer}
+.chip.on,.btn.solid{background:var(--lamp);color:var(--deep)}
+.score{display:flex;justify-content:center;gap:28px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
+.score .a{color:var(--p1)}.score .b{color:var(--p2)}
+#msg{min-height:2em;margin:12px 0;font-weight:600}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(90vw,330px);margin:auto}
+.ttt button{aspect-ratio:1;border-radius:14px;border:0;background:var(--deep);font:800 2.8rem "Bricolage Grotesque";color:var(--ink);cursor:pointer}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(92vw,420px);margin:auto;background:#2e4aa8;padding:10px;border-radius:16px}
+.c4 button{aspect-ratio:1;border-radius:50%;border:0;background:var(--deep);cursor:pointer;padding:0}
+.x{color:var(--p1)}.o{color:var(--p2)}
+.c4 .x{background:var(--p1)}.c4 .o{background:var(--p2)}
+.win{outline:3px solid #fff;animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.rps button.pick{width:84px;height:84px;border-radius:50%;border:2px solid var(--lamp);background:var(--deep);font-size:2.2rem;cursor:pointer}
+canvas{max-width:100%;border-radius:14px;background:var(--deep);touch-action:none}
+input{padding:10px;border-radius:10px;border:1px solid var(--mute);background:var(--deep);color:var(--ink);font:inherit;width:120px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-[#f9fafb] text-gray-800 min-h-screen flex flex-col">
+<body>
+<header><a href="index.html"><strong>← Back to my portfolio</strong></a><span>Arcade</span></header>
+<main>
+<h1>Arcade</h1>
+<p class="sub">Pick a game. Play the computer or a friend on the same screen.</p>
+<div class="grid" id="menu">
+  <button class="tile" data-g="ttt"><span>❌</span><h3>Tic-Tac-Toe</h3><p>Three in a row. The hard computer never loses.</p><i class="tag">1 or 2 players</i></button>
+  <button class="tile" data-g="c4"><span>🔴</span><h3>Connect Four</h3><p>Drop discs and line up four.</p><i class="tag">1 or 2 players</i></button>
+  <button class="tile" data-g="rps"><span>✊</span><h3>Rock Paper Scissors</h3><p>Beat the computer or a friend.</p><i class="tag">1 or 2 players</i></button>
+  <button class="tile" data-g="pong"><span>🏓</span><h3>Pong</h3><p>First to 5 wins. Keys or touch.</p><i class="tag">1 or 2 players</i></button>
+  <button class="tile" data-g="guess"><span>🔢</span><h3>Guess the Number</h3><p>Find my number from 1 to 100.</p><i class="tag">Solo</i></button>
+</div>
+<section class="panel" id="game" aria-live="polite">
+  <h2 id="title"></h2>
+  <div class="bar" id="modes"></div>
+  <div class="score"><span class="a" id="sa"></span><span class="b" id="sb"></span></div>
+  <p id="msg"></p>
+  <div id="stage"></div>
+  <div class="bar"><button class="btn solid" id="again">New round</button><button class="btn" id="quit">All games</button></div>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), msg = $("#msg");
+let game = null, ai = true, level = "hard", score = [0, 0], stop = () => {};
+const names = () => ai ? ["You", "Computer"] : ["Player 1", "Player 2"];
+const turnText = i => names()[i] === "You" ? "Your turn" : `${names()[i]}'s turn`;
+const say = t => msg.textContent = t;
+const showScore = () => { const n = names(); $("#sa").textContent = `${n[0]}: ${score[0]}`; $("#sb").textContent = `${n[1]}: ${score[1]}`; };
+const win = i => { score[i]++; showScore(); };
+const GAMES = {};
 
-  <header class="sticky top-0 z-30 backdrop-blur bg-white/80 border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-16">
-      <span class="font-semibold tracking-tight text-xl">Arcade Zone</span>
-      <a href="index.html" class="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-indigo-600 transition">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Portfolio
-      </a>
-    </div>
-  </header>
+function open(id) {
+  stop(); game = id; score = [0, 0];
+  $("#menu").style.display = "none"; $("#game").classList.add("on");
+  $("#title").textContent = GAMES[id].title;
+  const solo = GAMES[id].solo;
+  $("#modes").innerHTML = solo ? "" : `<button class="chip" data-m="1">vs Computer</button><button class="chip" data-m="2">2 players</button>
+    <span id="lv"><button class="chip" data-l="easy">Easy</button><button class="chip" data-l="hard">Hard</button></span>`;
+  setChips(); start();
+}
+function setChips() {
+  document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", (b.dataset.m === "1") === ai));
+  document.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === level));
+  const lv = $("#lv"); if (lv) lv.style.display = ai ? "" : "none";
+}
+function start() { stop(); stop = () => {}; stage.innerHTML = ""; showScore(); GAMES[game].start(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-g],[data-m],[data-l]");
+  if (!t) return;
+  if (t.dataset.g) return open(t.dataset.g);
+  if (t.dataset.m) { ai = t.dataset.m === "1"; score = [0, 0]; }
+  if (t.dataset.l) { level = t.dataset.l; score = [0, 0]; }
+  setChips(); start();
+});
+$("#again").onclick = start;
+$("#quit").onclick = () => { stop(); $("#game").classList.remove("on"); $("#menu").style.display = ""; };
 
-  <main class="flex-grow flex flex-col items-center justify-center p-6 animate-fade">
-    
-    <div id="game-menu" class="max-w-4xl w-full text-center">
-      <h1 class="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">Choose Your Game</h1>
-      <p class="text-gray-600 mb-12">Select a game below to start playing.</p>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div onclick="startGame('tictactoe')" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-300 transition cursor-pointer group">
-          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
-            <i data-lucide="x" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-medium text-lg">Tic-Tac-Toe</h3>
-          <p class="text-sm text-gray-500 mt-2">The classic strategy game.</p>
-        </div>
-
-        <div onclick="startGame('rps')" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-300 transition cursor-pointer group">
-          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
-            <i data-lucide="scissors" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-medium text-lg">Rock Paper Scissors</h3>
-          <p class="text-sm text-gray-500 mt-2">Beat the computer AI.</p>
-        </div>
-
-        <div onclick="startGame('guess')" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-300 transition cursor-pointer group">
-          <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
-            <i data-lucide="help-circle" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-medium text-lg">Guess Number</h3>
-          <p class="text-sm text-gray-500 mt-2">Find the hidden number.</p>
-        </div>
-      </div>
-    </div>
-
-    <div id="tictactoe" class="hidden w-full max-w-md bg-white p-8 rounded-xl shadow border border-gray-200 text-center">
-      <h2 class="text-2xl font-bold mb-6 text-gray-900">Tic-Tac-Toe</h2>
-      <div class="grid grid-cols-3 gap-2 mb-6 mx-auto w-64">
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 0)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 1)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 2)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 3)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 4)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 5)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 6)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 7)"></div>
-        <div class="h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200" onclick="makeMove(this, 8)"></div>
-      </div>
-      <p id="ttt-status" class="mb-6 font-medium text-indigo-600">Player X's Turn</p>
-      <div class="flex gap-4 justify-center">
-        <button onclick="resetTTT()" class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 transition">Reset</button>
-        <button onclick="showMenu()" class="px-4 py-2 bg-red-50 text-red-600 rounded hover:bg-red-100 transition">Quit Game</button>
-      </div>
-    </div>
-
-    <div id="rps" class="hidden w-full max-w-md bg-white p-8 rounded-xl shadow border border-gray-200 text-center">
-      <h2 class="text-2xl font-bold mb-6 text-gray-900">Rock Paper Scissors</h2>
-      <p class="mb-6 text-gray-600">Choose your move:</p>
-      <div class="flex justify-center gap-4 mb-8">
-        <button onclick="playRPS('Rock')" class="w-20 h-20 rounded-full bg-indigo-50 border-2 border-indigo-100 hover:border-indigo-600 hover:bg-indigo-100 flex items-center justify-center text-2xl transition">✊</button>
-        <button onclick="playRPS('Paper')" class="w-20 h-20 rounded-full bg-indigo-50 border-2 border-indigo-100 hover:border-indigo-600 hover:bg-indigo-100 flex items-center justify-center text-2xl transition">✋</button>
-        <button onclick="playRPS('Scissors')" class="w-20 h-20 rounded-full bg-indigo-50 border-2 border-indigo-100 hover:border-indigo-600 hover:bg-indigo-100 flex items-center justify-center text-2xl transition">✌</button>
-      </div>
-      <h3 id="rps-result" class="text-xl font-bold text-gray-800 mb-6 min-h-[1.5rem]"></h3>
-      <button onclick="showMenu()" class="px-4 py-2 bg-red-50 text-red-600 rounded hover:bg-red-100 transition">Quit Game</button>
-    </div>
-
-    <div id="guess" class="hidden w-full max-w-md bg-white p-8 rounded-xl shadow border border-gray-200 text-center">
-      <h2 class="text-2xl font-bold mb-4 text-gray-900">Guess the Number</h2>
-      <p class="text-gray-600 mb-6">I'm thinking of a number between 1 and 100.</p>
-      <input type="number" id="guessInput" class="w-full p-3 border border-gray-300 rounded mb-4 focus:ring-2 focus:ring-indigo-600 outline-none" placeholder="Enter your guess">
-      <button onclick="checkGuess()" class="w-full py-3 bg-indigo-600 text-white rounded shadow hover:bg-indigo-700 transition mb-6">Guess</button>
-      <p id="guess-result" class="font-bold text-lg mb-6 min-h-[1.5rem]"></p>
-      <button onclick="showMenu()" class="px-4 py-2 bg-red-50 text-red-600 rounded hover:bg-red-100 transition">Quit Game</button>
-    </div>
-
-  </main>
-
-  <script>
-    lucide.createIcons();
-
-    // --- NAVIGATION ---
-    function showMenu() {
-      ['tictactoe', 'rps', 'guess'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      document.getElementById('game-menu').classList.remove('hidden');
+// ---------- Tic-Tac-Toe ----------
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const tttWin = b => LINES.find(l => b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]);
+function minimax(b, p) {
+  const w = tttWin(b);
+  if (w) return b[w[0]] === "o" ? 1 : -1;
+  if (b.every(Boolean)) return 0;
+  let best = p === "o" ? -2 : 2;
+  b.forEach((c, i) => { if (!c) { b[i] = p; const s = minimax(b, p === "o" ? "x" : "o"); b[i] = null; best = p === "o" ? Math.max(best, s) : Math.min(best, s); } });
+  return best;
+}
+GAMES.ttt = { title: "Tic-Tac-Toe", start() {
+  const b = Array(9).fill(null); let turn = "x", over = false;
+  stage.innerHTML = '<div class="ttt">' + b.map((_, i) => `<button data-i="${i}" aria-label="Square ${i + 1}"></button>`).join("") + "</div>";
+  const cells = [...stage.querySelectorAll("button")];
+  const draw = () => cells.forEach((c, i) => { c.textContent = (b[i] || "").toUpperCase(); c.className = b[i] || ""; });
+  const end = () => {
+    const w = tttWin(b);
+    if (w) { over = true; w.forEach(i => cells[i].classList.add("win")); const k = b[w[0]] === "x" ? 0 : 1; win(k); say(`${names()[k]} win${ai && k === 0 ? "" : "s"}!`); }
+    else if (b.every(Boolean)) { over = true; say("It's a draw."); }
+    return over;
+  };
+  const say_turn = () => say(turnText(turn === "x" ? 0 : 1));
+  const aiMove = () => {
+    const free = b.map((c, i) => c ? null : i).filter(i => i !== null);
+    let pick = free[Math.floor(Math.random() * free.length)];
+    if (level === "hard" || Math.random() < 0.3) {
+      let best = -2;
+      free.forEach(i => { b[i] = "o"; const s = minimax(b, "x"); b[i] = null; if (s > best) { best = s; pick = i; } });
     }
+    b[pick] = "o"; turn = "x"; draw(); if (!end()) say_turn();
+  };
+  cells.forEach((c, i) => c.onclick = () => {
+    if (over || b[i] || (ai && turn === "o")) return;
+    b[i] = turn; turn = turn === "x" ? "o" : "x"; draw();
+    if (end()) return;
+    say_turn();
+    if (ai) setTimeout(aiMove, 350);
+  });
+  say_turn();
+} };
 
-    function startGame(gameId) {
-      document.getElementById('game-menu').classList.add('hidden');
-      document.getElementById(gameId).classList.remove('hidden');
-      
-      // Reset games on start
-      if(gameId === 'tictactoe') resetTTT();
-      if(gameId === 'guess') resetGuess();
-      if(gameId === 'rps') document.getElementById('rps-result').innerText = "Choose a move!";
+// ---------- Connect Four ----------
+const W = 7, H = 6;
+const c4Win = (g, p) => {
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
+    for (const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]) {
+      const cells = [0,1,2,3].map(k => [r + dr * k, c + dc * k]);
+      if (cells.every(([y, x]) => g[y]?.[x] === p)) return cells;
     }
+  return null;
+};
+const drop = (g, c, p) => { for (let r = H - 1; r >= 0; r--) if (!g[r][c]) { g[r][c] = p; return r; } return -1; };
+const c4Eval = g => {
+  let s = 0;
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++)
+    for (const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]) {
+      const w = [0,1,2,3].map(k => g[r + dr * k]?.[c + dc * k]);
+      if (w.includes(undefined)) continue;
+      const m = w.filter(v => v === "o").length, h = w.filter(v => v === "x").length;
+      if (!h) s += [0, 1, 5, 40][m] ?? 0;
+      if (!m) s -= [0, 1, 5, 60][h] ?? 0;
+    }
+  return s + g.reduce((a, row) => a + (row[3] === "o" ? 3 : 0), 0);
+};
+const c4Search = (g, d, a, b, max) => {
+  if (c4Win(g, "o")) return 1e5 + d;
+  if (c4Win(g, "x")) return -1e5 - d;
+  if (!d || g[0].every(Boolean)) return c4Eval(g);
+  let best = max ? -Infinity : Infinity;
+  for (const c of [3, 2, 4, 1, 5, 0, 6]) {
+    if (g[0][c]) continue;
+    const r = drop(g, c, max ? "o" : "x");
+    const s = c4Search(g, d - 1, a, b, !max);
+    g[r][c] = null;
+    if (max) { best = Math.max(best, s); a = Math.max(a, s); } else { best = Math.min(best, s); b = Math.min(b, s); }
+    if (a >= b) break;
+  }
+  return best;
+};
+GAMES.c4 = { title: "Connect Four", start() {
+  const g = Array.from({ length: H }, () => Array(W).fill(null));
+  let turn = "x", over = false;
+  stage.innerHTML = '<div class="c4">' + g.flat().map((_, i) => `<button data-c="${i % W}" aria-label="Column ${i % W + 1}"></button>`).join("") + "</div>";
+  const cells = [...stage.querySelectorAll("button")];
+  const draw = () => cells.forEach((c, i) => c.className = g[Math.floor(i / W)][i % W] || "");
+  const finish = () => {
+    const w = c4Win(g, turn);
+    if (w) { over = true; w.forEach(([r, c]) => cells[r * W + c].classList.add("win")); const k = turn === "x" ? 0 : 1; win(k); say(`${names()[k]} win${ai && k === 0 ? "" : "s"}!`); return true; }
+    if (g[0].every(Boolean)) { over = true; say("It's a draw."); return true; }
+    return false;
+  };
+  const next = () => { turn = turn === "x" ? "o" : "x"; say(turnText(turn === "x" ? 0 : 1)); };
+  const play = c => {
+    if (over || g[0][c]) return;
+    drop(g, c, turn); draw();
+    if (finish()) return;
+    next();
+    if (ai && turn === "o") setTimeout(() => {
+      const open = [...Array(W).keys()].filter(k => !g[0][k]);
+      let pick = open[Math.floor(Math.random() * open.length)];
+      if (level === "hard" || Math.random() < 0.25) {
+        let best = -Infinity;
+        for (const k of open) { const r = drop(g, k, "o"); const s = c4Search(g, level === "hard" ? 5 : 2, -Infinity, Infinity, false); g[r][k] = null; if (s > best) { best = s; pick = k; } }
+      }
+      play(pick);
+    }, 400);
+  };
+  cells.forEach(c => c.onclick = () => (!(ai && turn === "o")) && play(+c.dataset.c));
+  say(turnText(0));
+} };
 
-    // --- TIC TAC TOE ---
-    let tttBoard = Array(9).fill(null);
-    let tttPlayer = 'X';
-    let tttActive = true;
+// ---------- Rock Paper Scissors ----------
+GAMES.rps = { title: "Rock Paper Scissors", start() {
+  const E = { Rock: "✊", Paper: "✋", Scissors: "✌️" }, beats = { Rock: "Scissors", Paper: "Rock", Scissors: "Paper" };
+  let first = null;
+  const render = who => {
+    stage.innerHTML = '<div class="bar rps">' + Object.keys(E).map(k => `<button class="pick" data-k="${k}" aria-label="${k}">${E[k]}</button>`).join("") + "</div>";
+    say(ai ? "Choose your move." : `${names()[who]}, choose (the other player look away).`);
+    stage.querySelectorAll("button").forEach(b => b.onclick = () => choose(b.dataset.k, who));
+  };
+  const reveal = (a, b) => {
+    const k = a === b ? -1 : beats[a] === b ? 0 : 1;
+    if (k >= 0) win(k);
+    stage.innerHTML = `<p style="font-size:3rem">${E[a]} vs ${E[b]}</p>`;
+    say(k < 0 ? "Draw!" : `${names()[k]} win${ai && k === 0 ? "" : "s"} this round!`);
+  };
+  const choose = (k, who) => {
+    if (ai) {
+      const keys = Object.keys(E);
+      let c = keys[Math.floor(Math.random() * 3)];
+      if (level === "hard" && Math.random() < 0.35) c = Object.keys(beats).find(x => beats[x] === k);
+      return reveal(k, c);
+    }
+    if (who === 0) { first = k; render(1); } else reveal(first, k);
+  };
+  render(0);
+} };
 
-    function makeMove(el, idx) {
-      if(!tttActive || tttBoard[idx]) return;
-      tttBoard[idx] = tttPlayer;
-      el.innerText = tttPlayer;
-      el.classList.add(tttPlayer === 'X' ? 'text-indigo-600' : 'text-purple-600');
-      
-      checkTTTWinner();
-      if(tttActive) {
-        tttPlayer = tttPlayer === 'X' ? 'O' : 'X';
-        document.getElementById('ttt-status').innerText = `Player ${tttPlayer}'s Turn`;
+// ---------- Pong ----------
+GAMES.pong = { title: "Pong", start() {
+  const cv = document.createElement("canvas"); cv.width = 600; cv.height = 360; stage.append(cv);
+  const g = cv.getContext("2d");
+  const pad = { l: 150, r: 150 }, ball = { x: 300, y: 180, vx: 4, vy: 3 }, keys = new Set();
+  let run = true, started = false, pts = [0, 0];
+  const serve = d => { Object.assign(ball, { x: 300, y: 180, vx: 4 * d, vy: (Math.random() - 0.5) * 6 }); };
+  const kd = e => { if (["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(e.code)) { e.preventDefault(); keys.add(e.code); started = true; } };
+  const ku = e => keys.delete(e.code);
+  addEventListener("keydown", kd); addEventListener("keyup", ku);
+  const touch = e => {
+    started = true;
+    const r = cv.getBoundingClientRect();
+    for (const t of e.touches) {
+      const y = (t.clientY - r.top) / r.height * 360 - 30, left = t.clientX - r.left < r.width / 2;
+      if (left) pad.l = y; else if (!ai) pad.r = y;
+    }
+    e.preventDefault();
+  };
+  ["touchstart", "touchmove"].forEach(t => cv.addEventListener(t, touch, { passive: false }));
+  cv.onmousemove = e => { const r = cv.getBoundingClientRect(); pad.l = (e.clientY - r.top) / r.height * 360 - 30; started = true; };
+  stop = () => { run = false; removeEventListener("keydown", kd); removeEventListener("keyup", ku); };
+  say(ai ? "Move the mouse, W/S or touch the left side. First to 5." : "Left: W/S. Right: arrow keys. First to 5.");
+  serve(1);
+  const loop = () => {
+    if (!run) return;
+    if (started) {
+      if (keys.has("KeyW")) pad.l -= 6; if (keys.has("KeyS")) pad.l += 6;
+      if (!ai) { if (keys.has("ArrowUp")) pad.r -= 6; if (keys.has("ArrowDown")) pad.r += 6; }
+      else { const sp = level === "hard" ? 4.6 : 2.6, d = ball.y - 30 - pad.r; pad.r += Math.max(-sp, Math.min(sp, d)); }
+      pad.l = Math.max(0, Math.min(300, pad.l)); pad.r = Math.max(0, Math.min(300, pad.r));
+      ball.x += ball.vx; ball.y += ball.vy;
+      if (ball.y < 8 || ball.y > 352) ball.vy *= -1;
+      if (ball.vx < 0 && ball.x < 24 && ball.x > 10 && ball.y > pad.l && ball.y < pad.l + 60) { ball.vx = Math.abs(ball.vx) * 1.06; ball.vy += (ball.y - pad.l - 30) / 8; }
+      if (ball.vx > 0 && ball.x > 576 && ball.x < 590 && ball.y > pad.r && ball.y < pad.r + 60) { ball.vx = -Math.abs(ball.vx) * 1.06; ball.vy += (ball.y - pad.r - 30) / 8; }
+      const out = ball.x < 0 ? 1 : ball.x > 600 ? 0 : -1;
+      if (out >= 0) {
+        pts[out]++;
+        if (pts[out] >= 5) { win(out); run = false; say(`${names()[out]} win${ai && out === 0 ? "" : "s"} the match!`); }
+        else serve(out ? 1 : -1);
       }
     }
+    g.clearRect(0, 0, 600, 360);
+    g.strokeStyle = "#33467f"; g.setLineDash([8, 10]); g.beginPath(); g.moveTo(300, 0); g.lineTo(300, 360); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#ffc857"; g.fillRect(12, pad.l, 10, 60);
+    g.fillStyle = "#5fd4c4"; g.fillRect(578, pad.r, 10, 60);
+    g.fillStyle = "#eef1ff"; g.beginPath(); g.arc(ball.x, ball.y, 8, 0, 7); g.fill();
+    g.font = "800 34px sans-serif"; g.fillText(pts[0], 250, 44); g.fillText(pts[1], 330, 44);
+    requestAnimationFrame(loop);
+  };
+  loop();
+} };
 
-    function checkTTTWinner() {
-      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      for(let w of wins) {
-        const [a,b,c] = w;
-        if(tttBoard[a] && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c]) {
-          document.getElementById('ttt-status').innerText = `Player ${tttBoard[a]} Wins!`;
-          tttActive = false;
-          return;
-        }
-      }
-      if(!tttBoard.includes(null)) {
-        document.getElementById('ttt-status').innerText = "It's a Draw!";
-        tttActive = false;
-      }
-    }
-
-    function resetTTT() {
-      tttBoard.fill(null);
-      tttPlayer = 'X';
-      tttActive = true;
-      document.getElementById('ttt-status').innerText = "Player X's Turn";
-      document.querySelectorAll('#tictactoe .grid div').forEach(d => {
-        d.innerText = '';
-        d.className = "h-20 bg-gray-100 rounded flex items-center justify-center text-3xl font-bold cursor-pointer hover:bg-gray-200 transition";
-      });
-    }
-
-    // --- ROCK PAPER SCISSORS ---
-    function playRPS(choice) {
-      const opts = ['Rock', 'Paper', 'Scissors'];
-      const comp = opts[Math.floor(Math.random() * 3)];
-      let res = '';
-      
-      if(choice === comp) res = `It's a Draw! Both chose ${choice}.`;
-      else if(
-        (choice === 'Rock' && comp === 'Scissors') ||
-        (choice === 'Paper' && comp === 'Rock') ||
-        (choice === 'Scissors' && comp === 'Paper')
-      ) res = `You Win! ${choice} beats ${comp}.`;
-      else res = `You Lose! ${comp} beats ${choice}.`;
-
-      const resEl = document.getElementById('rps-result');
-      resEl.innerText = res;
-      resEl.className = res.includes('Win') ? 'text-xl font-bold text-green-600 mb-6' : (res.includes('Lose') ? 'text-xl font-bold text-red-600 mb-6' : 'text-xl font-bold text-gray-800 mb-6');
-    }
-
-    // --- GUESS NUMBER ---
-    let targetNum = Math.floor(Math.random() * 100) + 1;
-    
-    function resetGuess() {
-      targetNum = Math.floor(Math.random() * 100) + 1;
-      document.getElementById('guessInput').value = '';
-      document.getElementById('guess-result').innerText = '';
-    }
-
-    function checkGuess() {
-      const val = Number(document.getElementById('guessInput').value);
-      const res = document.getElementById('guess-result');
-      if(val === targetNum) {
-        res.innerText = "Correct! You won!";
-        res.className = "font-bold text-lg mb-6 text-green-600";
-      } else if(val < targetNum) {
-        res.innerText = "Too low! Try again.";
-        res.className = "font-bold text-lg mb-6 text-red-600";
-      } else {
-        res.innerText = "Too high! Try again.";
-        res.className = "font-bold text-lg mb-6 text-red-600";
-      }
-    }
-  </script>
+// ---------- Guess the Number ----------
+GAMES.guess = { title: "Guess the Number", solo: true, start() {
+  const n = 1 + Math.floor(Math.random() * 100); let tries = 0;
+  $("#sa").textContent = ""; $("#sb").textContent = "";
+  stage.innerHTML = '<div class="bar"><input id="gi" type="number" min="1" max="100" aria-label="Your guess"><button class="btn solid" id="go">Guess</button></div>';
+  say("I am thinking of a number from 1 to 100.");
+  const go = () => {
+    const v = +$("#gi").value; if (!v) return;
+    tries++;
+    if (v === n) { say(`Correct! You found ${n} in ${tries} tries.`); $("#go").disabled = true; }
+    else say(`${v < n ? "Higher" : "Lower"}. Tries: ${tries}`);
+    $("#gi").value = ""; $("#gi").focus();
+  };
+  $("#go").onclick = go; $("#gi").onkeydown = e => e.key === "Enter" && go();
+} };
+</script>
 </body>
 </html>

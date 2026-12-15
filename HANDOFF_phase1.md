@@ -127,3 +127,8 @@ Later, in any order:
 - Waiting: Make A Difference volunteer ID or certificate (personal details to be masked), output screenshots for Bond Engine, AIML and Cognizant projects.
 - Clean test data in Letify (nonsense listing names, borrowed anime artwork) before recruiters visit.
 - Added Bond Engine screenshot and masked volunteer ID (shots/). Awaiting check.
+
+## Update: new arcade and share preview (awaiting check)
+- Game.html rebuilt in the dusk theme: Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Pong (each vs computer with Easy/Hard, or 2 players) and Guess the Number. Tested in a headless browser: hard Tic-Tac-Toe AI never lost in 6 test games, Connect Four AI replies, Pong runs, no script errors. Not tested on a real phone.
+- Share preview: Open Graph and Twitter tags in index.html, plus og-image.png (1200x630) and a favicon. Needs the live site to test; LinkedIn and others cache previews (use LinkedIn Post Inspector to refresh).
+- games.html (old duplicate) can be deleted.
