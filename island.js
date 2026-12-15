@@ -144,6 +144,13 @@
     dist += ((inPage ? 20 : 27 + t * 3) * fit - dist) * ease;
     camera.position.set(Math.sin(angle) * dist, dist * (0.37 + 0.18 * t), Math.cos(angle) * dist);
     camera.lookAt(0, 0.5, 0);
+    // Phones: move in close and follow the explorer.
+    const phone = innerWidth <= 720;
+    if (phone && !inPage && extras) {
+      const look = new THREE.Vector3(0, 0.5, 0).lerp(extras.hero.position, t);
+      camera.position.lerp(look.clone().add(new THREE.Vector3(0, 16, 23)), t);
+      camera.lookAt(look);
+    }
     if (wide && t < 0.99) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * 0.26 * (1 - t), 0, innerWidth, innerHeight);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
@@ -158,7 +165,7 @@
       s.scale.setScalar(s.scale.x + ((ids[i] === active ? 1.2 : 1) - s.scale.x) * 0.15);
       v.set(s.position.x, i === 5 ? 6 : 4.2, s.position.z).project(camera);
       const a = labels[i];
-      a.style.display = show ? "" : "none";
+      a.style.display = show && (!phone || ids[i] === active || Math.abs(v.x) < 0.75) ? "" : "none";
       a.style.left = Math.min(innerWidth - 80, Math.max(80, (v.x + 1) / 2 * innerWidth)) + "px";
       a.style.top = (1 - v.y) / 2 * innerHeight + "px";
     });

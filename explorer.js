@@ -89,7 +89,7 @@ window.buildExtras = ({ THREE, scene, renderer, camera, spots, ids, map, add, bo
     ? "<strong>Explore the island</strong><span>Tap the ground to walk</span><span>Tap a building, then Enter</span>"
     : "<strong>Explore the island</strong><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span><span>Click the ground to move</span><span><kbd>Enter</kbd> to go inside</span>";
 
-  return (time, show) => {
+  const update = (time, show) => {
     const dt = Math.min(0.05, (time - last) / 1000);
     last = time;
     active = show;
@@ -118,5 +118,8 @@ window.buildExtras = ({ THREE, scene, renderer, camera, spots, ids, map, add, bo
     for (let k = 0; k < w.count; k++) w.setZ(k, Math.sin(w.getX(k) * 0.35 + time / 900) * 0.3 + Math.cos(w.getY(k) * 0.3 + time / 1100) * 0.3);
     w.needsUpdate = true;
     clouds.forEach(c => c.position.x = c.position.x > 25 ? -25 : c.position.x + dt * 0.4);
+    hero.scale.setScalar(innerWidth <= 720 ? 1.7 : 1.15);
   };
+  update.hero = hero;
+  return update;
 };

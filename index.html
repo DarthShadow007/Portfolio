@@ -61,6 +61,8 @@ html{scroll-snap-type:y proximity}
 .hint{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;max-width:calc(100% - 24px);padding:14px 26px;border-radius:40px;background:rgba(10,17,40,.94);border:2px solid var(--lamp);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(255,200,87,.35);font-size:1rem}
 .hint strong{color:var(--lamp);font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
 kbd{display:inline-block;min-width:28px;margin-right:4px;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--deep);font:600 .85rem Figtree,sans-serif;text-align:center;box-shadow:0 3px 0 #7d88b8}
+@media(max-width:720px){.hint{padding:8px 14px;gap:4px 10px;font-size:.8rem;border-width:1px;border-radius:18px}.hint strong,.hint span:nth-of-type(2),.hint span:nth-of-type(3){display:none}
+.spot{font-size:.75rem;padding:3px 8px}.spot.on{left:50%!important;top:auto!important;bottom:16px;transform:translateX(-50%);font-size:1rem;padding:12px 22px;width:80%;max-width:300px}}
 footer{text-align:center;color:var(--mute);padding:30px}
 @media(max-width:720px){#menu{display:block}nav{display:none;width:100%}nav.open{display:block}nav a{display:block;margin:10px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -129,7 +131,9 @@ const $ = s => document.querySelector(s);
 const card = (title, ...body) => `<article class="card"><h3>${title}</h3>${body.join("")}</article>`;
 const p = t => `<p>${t}</p>`;
 const link = (url, text) => `<a href="${url}" target="_blank">${text}</a>`;
-$("#projects").innerHTML = SITE.projects.map(([t, d, s, u]) => card(t, p(d), p(s), link(u, "View code"))).join("");
+$("#projects").innerHTML = SITE.projects.map(([t, d, s, u, demo, img]) => card(t,
+  img ? `<img src="${img}" alt="Screenshot of ${t}" loading="lazy">` : "", p(d), p(s),
+  demo ? link(demo, "Live demo") + " &nbsp; " : "", link(u, "View code"), demo ? "" : p("Runs locally: see the README for setup."))).join("");
 $("#experience").innerHTML = SITE.experience.map(([t, w, d]) => card(t, p(w), p(d))).join("");
 $("#certificates").innerHTML = SITE.certificates.map(([t, d, u, img]) => card(t, link(img, `<img src="${img}" alt="${t} certificate" loading="lazy">`), p(d), u ? link(u, "Verify online") : "")).join("");
 $("#earlier").textContent = SITE.earlier;

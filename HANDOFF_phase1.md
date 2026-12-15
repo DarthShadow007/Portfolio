@@ -109,3 +109,20 @@ Status: CODE WRITTEN, awaiting Bashar's browser test. Not pushed; live site stil
 - Tested in a headless browser: walking to the Archive shows its popup and Enter opens it. Not tested: touch on a real phone, drag effects, frame rate.
 - Possible next step: replace the code-built shapes with free CC0 3D models (.glb) for higher quality.
 - Walking instructions redesigned as a solid panel with key buttons (awaiting check).
+
+## Status: Bashar accepted the current version
+To publish: commit, Sync Changes, re-enable GitHub Pages (main, root) if needed, then test the live site.
+
+Later, in any order:
+1. Fill the Letify README placeholders and confirm its tech stack.
+2. Restyle Game.html to match the dusk theme; delete games.html.
+3. Project screenshots on the Workshop cards.
+4. Link preview image and description for sharing.
+5. High-quality 3D models.
+
+## Update: phone view and live demos (awaiting check)
+- Phone: camera follows the explorer, character is larger, labels shown only when near, compact instructions. Checked at 390px in a test browser.
+- Workshop cards: UPSC Buddy and Letify have live demo links and screenshots (shots/). Code-only projects say "Runs locally".
+- Screenshots were cropped to avoid personal data. Do not use the Letify profile screenshot (shows phone number and date of birth).
+- Waiting: Make A Difference volunteer ID or certificate (personal details to be masked), output screenshots for Bond Engine, AIML and Cognizant projects.
+- Clean test data in Letify (nonsense listing names, borrowed anime artwork) before recruiters visit.

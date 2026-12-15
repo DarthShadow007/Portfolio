@@ -2,9 +2,9 @@
 const GH = "https://github.com/DarthShadow007/";
 const SITE = {
   projects: [
-    ["UPSC Buddy", "Exam preparation platform with AI-generated mock tests, webcam proctoring and spaced-repetition flashcards.", "React, TypeScript, Node.js, PostgreSQL, Gemini", GH + "upsc-buddy"],
+    ["UPSC Buddy", "Exam preparation platform with AI-generated mock tests, webcam proctoring and spaced-repetition flashcards.", "React, TypeScript, Node.js, PostgreSQL, Gemini", GH + "upsc-buddy", "https://upsc-buddy-y8bb.vercel.app/", "shots/upsc.jpg"],
     ["Bond Pricing Engine", "Built for the Yubi campus challenge: an exact decimal engine plus a fast one that prices 20,000 bonds per call.", "Python, FastAPI, NumPy, Docker", GH + "yubi-challenge-bond-pricing-main"],
-    ["Letify", "A peer-to-peer rental marketplace for students, built as a team community-service project.", "React, Firebase, Gemini", GH + "LetifyRentals"],
+    ["Letify", "A peer-to-peer rental marketplace for students, built as a team community-service project.", "React, Firebase, Gemini", GH + "LetifyRentals", "https://euphonious-banoffee-fa2b69.netlify.app/", "shots/letify.jpg"],
     ["AI/ML assignments", "CNN image classification, reinforcement-learning agents, a RAG chatbot and a deployed model.", "PyTorch, scikit-learn", GH + "AIML_Internship_Assignments"],
     ["Cognizant hands-on exercises", "Coursework in Java, Spring Boot, JUnit, PL/SQL and React.", "Java, Spring, React", GH + "Hands-on-Excercise-Cognizant"]
   ],
